@@ -1,0 +1,377 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Web Smartnation Corp API",
+        "description": "API documentation for Web Smartnation Corp digital agency website",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/blogs": {
+            "get": {
+                "tags": [
+                    "Blogs"
+                ],
+                "operationId": "0b7820ac9368dcc4f190675128dbc447",
+                "responses": {
+                    "200": {
+                        "description": "List of blog posts"
+                    }
+                }
+            }
+        },
+        "/blogs/{blog}": {
+            "get": {
+                "tags": [
+                    "Blogs"
+                ],
+                "operationId": "35f0a9e387fd0938d21e4f99fdc0b0cf",
+                "parameters": [
+                    {
+                        "name": "blog",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Single blog post"
+                    },
+                    "404": {
+                        "description": "Blog not found"
+                    }
+                }
+            }
+        },
+        "/contacts": {
+            "get": {
+                "tags": [
+                    "Contacts"
+                ],
+                "operationId": "7b8056a6c305d3995f6d8cc46d3cae65",
+                "responses": {
+                    "200": {
+                        "description": "List of contact submissions"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Contacts"
+                ],
+                "operationId": "292652dc2e92a1f2c52aa7c864b8f718",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "message"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    },
+                                    "subject": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 255
+                                    },
+                                    "message": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contact created"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/portfolios": {
+            "get": {
+                "tags": [
+                    "Portfolios"
+                ],
+                "operationId": "7cc8207d79ea7e3986286a9dedfdec94",
+                "responses": {
+                    "200": {
+                        "description": "List of portfolio projects"
+                    }
+                }
+            }
+        },
+        "/portfolios/{portfolio}": {
+            "get": {
+                "tags": [
+                    "Portfolios"
+                ],
+                "operationId": "d73a4c73970cb264c6b3081817dfcea5",
+                "parameters": [
+                    {
+                        "name": "portfolio",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Single portfolio project"
+                    },
+                    "404": {
+                        "description": "Portfolio not found"
+                    }
+                }
+            }
+        },
+        "/services": {
+            "get": {
+                "tags": [
+                    "Services"
+                ],
+                "operationId": "9bc5badba49cd41fbedbf409d8da8e9c",
+                "responses": {
+                    "200": {
+                        "description": "List of services with their items"
+                    }
+                }
+            }
+        },
+        "/services/{service}": {
+            "get": {
+                "tags": [
+                    "Services"
+                ],
+                "operationId": "ead4996e04d1ee27467467c6c6f0b18b",
+                "parameters": [
+                    {
+                        "name": "service",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Single service with items"
+                    },
+                    "404": {
+                        "description": "Service not found"
+                    }
+                }
+            }
+        },
+        "/site-settings": {
+            "get": {
+                "tags": [
+                    "Site Settings"
+                ],
+                "operationId": "75552d9df8ba445d7004bfb47eb72106",
+                "responses": {
+                    "200": {
+                        "description": "All site settings as key-value pairs"
+                    }
+                }
+            }
+        },
+        "/stats": {
+            "get": {
+                "tags": [
+                    "Stats"
+                ],
+                "operationId": "1b0963be67c8677bad9f22747397f704",
+                "responses": {
+                    "200": {
+                        "description": "List of stats"
+                    }
+                }
+            }
+        },
+        "/stats/{stat}": {
+            "get": {
+                "tags": [
+                    "Stats"
+                ],
+                "operationId": "30db0520e18fa95fa45801acba226c8f",
+                "parameters": [
+                    {
+                        "name": "stat",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Single stat"
+                    },
+                    "404": {
+                        "description": "Stat not found"
+                    }
+                }
+            }
+        },
+        "/testimonials": {
+            "get": {
+                "tags": [
+                    "Testimonials"
+                ],
+                "operationId": "b717c745beabfaf2bd86a10c3da54141",
+                "responses": {
+                    "200": {
+                        "description": "List of client testimonials"
+                    }
+                }
+            }
+        },
+        "/testimonials/{testimonial}": {
+            "get": {
+                "tags": [
+                    "Testimonials"
+                ],
+                "operationId": "4d928ae8953ef71b13c4d2dac49c400b",
+                "parameters": [
+                    {
+                        "name": "testimonial",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Single testimonial"
+                    },
+                    "404": {
+                        "description": "Testimonial not found"
+                    }
+                }
+            }
+        },
+        "/upload": {
+            "post": {
+                "tags": [
+                    "Upload"
+                ],
+                "operationId": "4848a4b16bcbb346ea3ccf3aa66d5691",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "file"
+                                ],
+                                "properties": {
+                                    "file": {
+                                        "description": "File to upload (max 10MB)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "File uploaded successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "filename": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Blogs",
+            "description": "Blogs"
+        },
+        {
+            "name": "Contacts",
+            "description": "Contacts"
+        },
+        {
+            "name": "Portfolios",
+            "description": "Portfolios"
+        },
+        {
+            "name": "Services",
+            "description": "Services"
+        },
+        {
+            "name": "Site Settings",
+            "description": "Site Settings"
+        },
+        {
+            "name": "Stats",
+            "description": "Stats"
+        },
+        {
+            "name": "Testimonials",
+            "description": "Testimonials"
+        },
+        {
+            "name": "Upload",
+            "description": "Upload"
+        }
+    ]
+}
