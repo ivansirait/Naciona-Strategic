@@ -1,0 +1,34 @@
+@extends('admin.layouts.base')
+@section('title', 'Edit User')
+@section('page_title', 'Edit User')
+
+@section('content')
+<div class="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
+    <div class="border-b border-stroke px-6 py-4 dark:border-strokedark"><h3 class="font-medium text-black dark:text-white">Edit User</h3></div>
+    <form action="{{ route('admin.users.update', $user['id']) }}" method="POST" class="p-6">
+        @csrf @method('PUT')
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div>
+                <label class="mb-2 block text-sm font-medium text-black dark:text-white">Name <span class="text-red-500">*</span></label>
+                <input type="text" name="name" value="{{ old('name', $user['name']) }}" required class="w-full rounded-lg border border-stroke bg-transparent px-4 py-2 text-black outline-none transition focus:border-brand-500 dark:border-strokedark dark:text-white dark:focus:border-brand-500" />
+            </div>
+            <div>
+                <label class="mb-2 block text-sm font-medium text-black dark:text-white">Email <span class="text-red-500">*</span></label>
+                <input type="email" name="email" value="{{ old('email', $user['email']) }}" required class="w-full rounded-lg border border-stroke bg-transparent px-4 py-2 text-black outline-none transition focus:border-brand-500 dark:border-strokedark dark:text-white dark:focus:border-brand-500" />
+            </div>
+            <div>
+                <label class="mb-2 block text-sm font-medium text-black dark:text-white">New Password <span class="text-gray-400">(leave blank to keep current)</span></label>
+                <input type="password" name="password" class="w-full rounded-lg border border-stroke bg-transparent px-4 py-2 text-black outline-none transition focus:border-brand-500 dark:border-strokedark dark:text-white dark:focus:border-brand-500" />
+            </div>
+            <div>
+                <label class="mb-2 block text-sm font-medium text-black dark:text-white">Confirm New Password</label>
+                <input type="password" name="password_confirmation" class="w-full rounded-lg border border-stroke bg-transparent px-4 py-2 text-black outline-none transition focus:border-brand-500 dark:border-strokedark dark:text-white dark:focus:border-brand-500" />
+            </div>
+        </div>
+        <div class="mt-6 flex items-center gap-3">
+            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-brand-500 px-6 py-2 text-sm font-medium text-white hover:bg-brand-600">Update</button>
+            <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center rounded-md border border-stroke px-6 py-2 text-sm font-medium text-black hover:bg-gray-100 dark:border-strokedark dark:text-white dark:hover:bg-meta-4">Cancel</a>
+        </div>
+    </form>
+</div>
+@endsection
